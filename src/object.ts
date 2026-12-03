@@ -19,7 +19,11 @@ export const isPureObject = function (object: any) {
 export const parseCookie = (str: string): Object =>
   str
     .split(";")
-    .map((v) => v.split("="))
+    .map((v) => {
+      // only the first "=" separates name from value; values such as base64 padding may contain more
+      const separatorIndex = v.indexOf("=")
+      return separatorIndex === -1 ? [v] : [v.slice(0, separatorIndex), v.slice(separatorIndex + 1)]
+    })
     .reduce((acc: { [key: string]: string }, v) => {
       if (v.length > 1) {
         acc[decodeURIComponent(v[0].trim())] = decodeURIComponent(v[1].trim())
