@@ -1,3 +1,11 @@
+## [1.11.4](https://github.com/akadenia/AkadeniaHelpers/compare/1.11.3...1.11.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* correct ordinal suffixes, '=' in cookie values and abbreviation unit rollover ([ef4ee15](https://github.com/akadenia/AkadeniaHelpers/commit/ef4ee15f6c37e23c4574558376674da25097f36e))
+* correct ordinal suffixes, '=' in cookie values and abbreviation unit rollover ([#102](https://github.com/akadenia/AkadeniaHelpers/issues/102)) ([fdf8660](https://github.com/akadenia/AkadeniaHelpers/commit/fdf86609ba9e79b66d36ea204a6f3dcaaba8836c)), closes [#101](https://github.com/akadenia/AkadeniaHelpers/issues/101) [#101](https://github.com/akadenia/AkadeniaHelpers/issues/101)
+
 ## [1.11.3](https://github.com/akadenia/AkadeniaHelpers/compare/1.11.2...1.11.3) (2026-07-20)
 
 
