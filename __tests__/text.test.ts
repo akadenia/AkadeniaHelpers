@@ -197,6 +197,30 @@ it("formatPosition", () => {
   expect(actual).toBe(expected)
 })
 
+it("formatPosition - uses the last digit beyond the first ten positions", () => {
+  expect(formatPosition(21)).toBe("21st")
+  expect(formatPosition(22)).toBe("22nd")
+  expect(formatPosition(23)).toBe("23rd")
+  expect(formatPosition(24)).toBe("24th")
+  expect(formatPosition(101)).toBe("101st")
+  expect(formatPosition(1002)).toBe("1002nd")
+})
+
+it("formatPosition - uses 'th' for the teens", () => {
+  expect(formatPosition(11)).toBe("11th")
+  expect(formatPosition(12)).toBe("12th")
+  expect(formatPosition(13)).toBe("13th")
+  expect(formatPosition(111)).toBe("111th")
+  expect(formatPosition(112)).toBe("112th")
+  expect(formatPosition(113)).toBe("113th")
+})
+
+it("formatPosition - uses 'th' for zero and round numbers", () => {
+  expect(formatPosition(0)).toBe("0th")
+  expect(formatPosition(10)).toBe("10th")
+  expect(formatPosition(100)).toBe("100th")
+})
+
 describe("pluralizeOnCondition", () => {
   it("pluralizeOnCondition - should return unaltered word if condition is false", () => {
     expect(pluralizeOnCondition("thing", false)).toBe("thing")
@@ -625,6 +649,19 @@ it("abbreviateNumber", () => {
   actual = abbreviateNumber(1234567890)
   expected = "1.23B"
   expect(actual).toBe(expected)
+})
+
+it("abbreviateNumber - moves to the next unit when rounding reaches 1000", () => {
+  expect(abbreviateNumber(999994)).toBe("999.99K")
+  expect(abbreviateNumber(999995)).toBe("1M")
+  expect(abbreviateNumber(999999)).toBe("1M")
+  expect(abbreviateNumber(999999999)).toBe("1B")
+  expect(abbreviateNumber(-999999)).toBe("-1M")
+  expect(abbreviateNumber(1000000)).toBe("1M")
+})
+
+it("abbreviateNumber - keeps the largest unit when rounding reaches 1000 billions", () => {
+  expect(abbreviateNumber(999999999999)).toBe("1000B")
 })
 
 describe("sanitizeLogMessage", () => {

@@ -57,13 +57,18 @@ export const uuidv4 = () => {
  */
 export const formatPosition = (position: number): string => {
   let postfix = "th"
+  const lastTwoDigits = Math.abs(position) % 100
+  const lastDigit = lastTwoDigits % 10
 
-  if (position === 1) {
-    postfix = "st"
-  } else if (position === 2) {
-    postfix = "nd"
-  } else if (position === 3) {
-    postfix = "rd"
+  // 11th, 12th and 13th (and 111th, 212th, ...) take "th" despite their last digit
+  if (lastTwoDigits < 11 || lastTwoDigits > 13) {
+    if (lastDigit === 1) {
+      postfix = "st"
+    } else if (lastDigit === 2) {
+      postfix = "nd"
+    } else if (lastDigit === 3) {
+      postfix = "rd"
+    }
   }
 
   return `${position}${postfix}`
@@ -369,14 +374,19 @@ export const abbreviateNumber = (number: number | undefined | null): string | nu
 
   if (number === null || number === undefined || isNaN(number)) return null
 
-  const abbreviated = abbreviations.find(({ value }) => Math.abs(number) >= value)
+  let index = abbreviations.findIndex(({ value }) => Math.abs(number) >= value)
 
-  if (abbreviated) {
-    const { value, symbol } = abbreviated
-    return (number / value).toFixed(2).replace(/\.00$/, "") + symbol
+  if (index === -1) return number.toString()
+
+  let rounded = (number / abbreviations[index].value).toFixed(2)
+
+  // toFixed can round up into the next unit (999999 -> "1000.00" K), so report it in that unit instead
+  if (index > 0 && Math.abs(Number(rounded)) >= 1000) {
+    index -= 1
+    rounded = (number / abbreviations[index].value).toFixed(2)
   }
 
-  return number.toString()
+  return rounded.replace(/\.00$/, "") + abbreviations[index].symbol
 }
 
 /**

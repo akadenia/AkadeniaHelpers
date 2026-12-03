@@ -79,6 +79,17 @@ describe("parseCookie", () => {
 
     expect(parseCookie(cookieString)).toEqual(expected)
   })
+
+  it("keeps '=' characters that appear inside a value", () => {
+    const cookieString = "session=YWJj==; theme=dark; query=a=1&b=2"
+    const expected = { session: "YWJj==", theme: "dark", query: "a=1&b=2" }
+
+    expect(parseCookie(cookieString)).toEqual(expected)
+  })
+
+  it("keeps an empty value when nothing follows the '='", () => {
+    expect(parseCookie("name=; theme=dark")).toEqual({ name: "", theme: "dark" })
+  })
 })
 
 describe("filterObjectsByProperty", () => {
